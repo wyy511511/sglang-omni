@@ -23,6 +23,9 @@ func ModelName(id string) string {
 }
 
 func ModelNameFor(translator *i18n.Translator, id string) string {
+	if id == models.ASRFast {
+		return "Qwen3-ASR 0.6B (MLX 4-bit)"
+	}
 	if id == "asr.sonoma-whisper" {
 		return "Whisper Small (Sonoma)"
 	}

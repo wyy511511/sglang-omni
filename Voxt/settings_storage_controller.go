@@ -210,9 +210,9 @@ func outside(data string, dirs ...string) func(rel string) bool {
 func (a *app) startMove(dir string) {
 	from := a.dataDir()
 	to := dir
-	if filepath.Base(dir) != "Voxt Sonoma" {
+	if filepath.Base(dir) != "Voxt Sonoma MLX" {
 		if ents, err := os.ReadDir(dir); err != nil || len(ents) > 0 {
-			to = filepath.Join(dir, "Voxt Sonoma")
+			to = filepath.Join(dir, "Voxt Sonoma MLX")
 		}
 	}
 	if filepath.Clean(to) == filepath.Clean(a.home()) && from != a.home() {

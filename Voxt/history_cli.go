@@ -44,7 +44,7 @@ func historySocketPath() string {
 	if err != nil {
 		return ""
 	}
-	return filepath.Join(dir, "Voxt Sonoma", historyapi.SocketName)
+	return filepath.Join(dir, "Voxt Sonoma MLX", historyapi.SocketName)
 }
 
 func historyCLI(args []string, stdout, stderr io.Writer, loc *time.Location, socket string) int {

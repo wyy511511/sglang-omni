@@ -24,6 +24,7 @@ if [[ ! -f "$runtime/$model" ]] || ! verify_model "$runtime/$model"; then
     verify_model "$work/$model"
     mv "$work/$model" "$runtime/$model"
 fi
+scripts/stage-sonoma-mlx.sh
 scripts/build-helper.sh
 go tool mygo build
-codesign --verify --deep --strict 'build/darwin-arm64/Voxt Sonoma.app'
+codesign --verify --deep --strict 'build/darwin-arm64/Voxt Sonoma MLX.app'

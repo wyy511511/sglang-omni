@@ -200,3 +200,7 @@ Go modules compiled into VoxtNew
 
 The Swift helper (helper/) has no third-party dependencies: it uses
 Apple's system frameworks only.
+
+The Sonoma MLX build bundles the Qwen3-ASR-0.6B model by the Qwen team,
+quantized to 4 bits by mlx-community (Apache License 2.0, LICENSES/Apache-2.0.txt).
+It uses MLX 0.32.5 by Apple (LICENSES/omni/mlx.LICENSE.txt).

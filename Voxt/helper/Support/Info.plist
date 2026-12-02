@@ -9,7 +9,7 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleIdentifier</key>
-	<string>local.voxt.sonoma.helper</string>
+	<string>local.voxt.sonoma.mlx.helper</string>
 	<key>CFBundleName</key>
 	<string>voxtnew-helper</string>
 	<key>CFBundleShortVersionString</key>

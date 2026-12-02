@@ -11,30 +11,38 @@ import (
 	"github.com/egoist/mygo"
 	"github.com/sgl-project/sglang-omni/Voxt/internal/asr"
 	"github.com/sgl-project/sglang-omni/Voxt/internal/local"
+	"github.com/sgl-project/sglang-omni/Voxt/internal/models"
 )
 
 var sonomaModel = local.Model{ID: "asr.sonoma-whisper", Kind: local.ASR, Name: "Whisper Small (Sonoma)"}
 
+var bundledQwen = local.Model{ID: models.ASRFast, Kind: local.ASR, Name: "Qwen3-ASR 0.6B (MLX 4-bit)", Stream: true}
+
 type sonomaSpeech struct {
+	openOmni local.ASROpener
 	local.Services
 	directory string
 }
 
-func newSonomaSpeech(base local.Services) *sonomaSpeech {
+func newSonomaSpeech(base local.Services, openOmni local.ASROpener) *sonomaSpeech {
 	resources, _ := mygo.App.Path(mygo.PathResources)
-	return &sonomaSpeech{base, filepath.Join(resources, "sonoma")}
+	return &sonomaSpeech{Services: base, openOmni: openOmni, directory: filepath.Join(resources, "sonoma")}
 }
 
 func (s *sonomaSpeech) Installed(kind local.Kind) []local.Model {
 	models := s.Services.Installed(kind)
 	if kind == local.ASR {
-		return append([]local.Model{sonomaModel}, models...)
+		return append([]local.Model{bundledQwen, sonomaModel}, models...)
 	}
 	return models
 }
 
 func (s *sonomaSpeech) ASR(ctx context.Context, id string) (asr.Provider, local.Model, error) {
-	if id == sonomaModel.ID || id == "" {
+	if id == "" || id == bundledQwen.ID {
+		provider, err := s.openOmni(ctx, bundledQwen.ID, filepath.Join(s.directory, "qwen-0.6b-4bit"))
+		return provider, bundledQwen, err
+	}
+	if id == sonomaModel.ID {
 		return s, sonomaModel, nil
 	}
 	return s.Services.ASR(ctx, id)
