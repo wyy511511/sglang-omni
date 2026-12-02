@@ -439,3 +439,8 @@ var catalog = []Model{
 		Repo: "mlx-community/gemma-4-e4b-it-4bit", Revision: "475b9088d29754a3379866cf5aeb6b41acd313c2",
 	},
 }
+
+// This Sonoma build ships whisper.cpp in place of the macOS 15 Omni runtime.
+func init() {
+	catalog = slices.DeleteFunc(catalog, func(m Model) bool { return m.Runtime == Omni })
+}

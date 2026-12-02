@@ -66,7 +66,7 @@ func (a *app) openModels() {
 	if a.local == nil {
 		base := newLocalServices(a)
 		a.localLib, _ = base.(*local.Library)
-		a.dictation = dictation.NewServices(base, uitext.ModelName)
+		a.dictation = dictation.NewServices(newSonomaSpeech(base), uitext.ModelName)
 		a.local = a.withRemote(a.dictation) // remote_link.go
 	}
 	a.readModelStatus()

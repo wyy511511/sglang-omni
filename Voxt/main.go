@@ -18,8 +18,6 @@ import (
 	"path/filepath"
 
 	"github.com/egoist/mygo"
-	"github.com/egoist/mygo/plugins/updater"
-	"github.com/egoist/mygo/plugins/updater/native"
 
 	// MyGo's own strings (a text field's menu, a dialog's buttons) in
 	// Chinese, when the app shows it (showLanguage).
@@ -27,7 +25,6 @@ import (
 	"github.com/sgl-project/sglang-omni/Voxt/internal/announce"
 	"github.com/sgl-project/sglang-omni/Voxt/internal/datadir"
 	"github.com/sgl-project/sglang-omni/Voxt/internal/i18n"
-	"github.com/sgl-project/sglang-omni/Voxt/internal/updates"
 )
 
 func main() {
@@ -88,12 +85,6 @@ func main() {
 	if !mygo.App.RequestSingleInstanceLock() {
 		return
 	}
-	// Updates (updates.go): the update window in native UI, in the
-	// language VoxtNew shows (App.Locale), checking once a day; it
-	// installs only when the user says so, unless they turn on
-	// Settings → About → Install updates automatically.
-	mygo.Use(native.New(updater.Options{}))
-
 	home, err := mygo.App.Path(mygo.PathUserData)
 	if err != nil {
 		log.Fatal(err)
@@ -124,18 +115,6 @@ func main() {
 	a.connectShell(logDir)                        // shell.go
 	a.connectHelper()                             // helperlink.go
 	mygo.BindAs("TranscriptPreview", transcriptPreviewBridge{a})
-	// A release without an update feed (2.0.x) checks GitHub's releases
-	// (updates_github.go); a development build has no updater: no Check
-	// for Updates…, and About says so.
-	v := mygo.App.Version()
-	switch updates.BuildBackend(mygo.Updater.HasFeed(), checksReleases(mygo.IsDev(), v)) {
-	case updates.FeedUpdates:
-		a.upd = pluginUpdates{}
-	case updates.GitHubUpdates:
-		r := newReleaseUpdates(a.settings, releasesURL, v, a.checkReleasesNow)
-		r.bgCheck = func() { a.post(a.checkReleasesBackground) }
-		a.upd = r
-	}
 	a.bundleStale = h.stale
 	a.connectUpdates()                    // updates.go
 	a.keepReleaseCard(mygo.App.Version()) // updates_github.go
@@ -177,7 +156,7 @@ func main() {
 // lock) and keeps its data, logs and cache in the VoxtNew folders that
 // MyGo named after the app before 2.0.0, where testers' libraries are.
 func nameApp() error {
-	mygo.App.SetName("VoxtNew")
+	mygo.App.SetName("Voxt Sonoma")
 	for _, p := range []mygo.PathName{mygo.PathUserData, mygo.PathLogs, mygo.PathCache} {
 		dir, err := mygo.App.Path(p)
 		if err != nil {
@@ -185,6 +164,6 @@ func nameApp() error {
 		}
 		mygo.App.SetPath(p, dir)
 	}
-	mygo.App.SetName("Voxt")
+	mygo.App.SetName("Voxt Sonoma")
 	return nil
 }

@@ -23,6 +23,9 @@ func ModelName(id string) string {
 }
 
 func ModelNameFor(translator *i18n.Translator, id string) string {
+	if id == "asr.sonoma-whisper" {
+		return "Whisper Small (Sonoma)"
+	}
 	if id == dictation.ModelID {
 		return translator.T("System dictation")
 	}

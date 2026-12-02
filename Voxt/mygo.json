@@ -1,11 +1,11 @@
 {
-  "name": "Voxt",
-  "identifier": "dev.hehehai.voxtnew",
+  "name": "Voxt Sonoma",
+  "identifier": "local.voxt.sonoma",
   "version": "2.1.4",
   "copyright": "Copyright © 2026 the SGLang-Omni Team. Licensed under the Apache License 2.0.",
   "out": "build",
   "urlSchemes": [
-    "voxtnew"
+    "voxtsonoma"
   ],
   "resources": [
     "LICENSE",
@@ -13,7 +13,7 @@
     "LICENSES"
   ],
   "macos": {
-    "minimumSystemVersion": "15.0",
+    "minimumSystemVersion": "14.7",
     "infoPlist": {
       "LSApplicationCategoryType": "public.app-category.productivity",
       "NSMicrophoneUsageDescription": "Voxt records your voice while you use its shortcut or during a meeting you start, and recognises it on this Mac, or with the speech service you set up. 录音在你使用快捷键时，或在你开始的会议中进行，在这台 Mac 上识别，或交给你设置的语音服务识别。",

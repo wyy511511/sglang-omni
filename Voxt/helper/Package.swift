@@ -21,7 +21,7 @@ let infoPlist = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appe
 
 let package = Package(
     name: "VoxtNewHelper",
-    platforms: [.macOS(.v15)],
+    platforms: [.macOS("14.7")],
     products: [
         .executable(name: "voxtnew-helper", targets: ["VoxtNewHelper"]),
     ],

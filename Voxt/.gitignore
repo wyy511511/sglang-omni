@@ -29,3 +29,7 @@ mygo_windows_*.syso
 !*.txt
 !*.wav
 !*.log
+
+# Locally built Sonoma runtime and optional bundled cue sounds.
+/resources/darwin-arm64/sonoma/
+/resources/darwin-arm64/sounds/

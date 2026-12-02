@@ -4,6 +4,17 @@
 
 # Voxt
 
+## macOS 14.7 适配版
+
+本分支基于 Voxt 2.1.4。Voxt Sonoma 面向 Apple 芯片 Mac，内置 Whisper Small 多语言模型，默认识别中文。打开应用，在「设置 → 权限」中允许麦克风和辅助功能。在输入框轻按右 Option 开始录音，再按一次即可转写。
+
+在装有 Xcode、CMake 和 Go 的 Apple 芯片 Mac 上，从仓库根目录运行以下命令。构建脚本下载固定版本的 whisper.cpp 和模型，校验模型 SHA-256，并在 `Voxt/build/darwin-arm64/` 生成应用和 DMG。
+
+```sh
+cd Voxt
+./scripts/build-sonoma.sh
+```
+
 **在 Mac 的任意 App 里开口说话，Voxt 帮你写下来、译出来，或者直接回答你。**
 
 开源的 macOS 语音输入工具，由 [SGLang-Omni](https://github.com/sgl-project/sglang-omni) 团队出品。
