@@ -4,17 +4,6 @@
 
 # Voxt
 
-## macOS 14.7 适配版
-
-本分支基于 Voxt 2.1.4。Voxt Sonoma MLX 面向 Apple 芯片 Mac，默认用内置的 Qwen3-ASR 0.6B（4-bit）识别中文，同时保留 Whisper Small。两个模型都在本机运行。打开应用，在「设置 → 权限」中允许麦克风和辅助功能。在输入框轻按右 Option 开始录音，再按一次即可转写。
-
-在装有 Xcode、CMake 和 Go 的 Apple 芯片 Mac 上，从仓库根目录运行以下命令。构建脚本下载固定版本的 whisper.cpp、MLX Metal 运行库和模型，编译原生 Qwen3-ASR 服务并校验模型 SHA-256，并在 `Voxt/build/darwin-arm64/` 生成应用和 DMG。
-
-```sh
-cd Voxt
-./scripts/build-sonoma.sh
-```
-
 **在 Mac 的任意 App 里开口说话，Voxt 帮你写下来、译出来，或者直接回答你。**
 
 开源的 macOS 语音输入工具，由 [SGLang-Omni](https://github.com/sgl-project/sglang-omni) 团队出品。
@@ -35,6 +24,29 @@ https://github.com/user-attachments/assets/ab31c202-9415-47a1-b1d3-bc91a7285e8b
 ▶ **观看 Voxt 2.0 发布视频**：[中文](https://youtu.be/mOwWavTSXu0) · [English](https://youtu.be/ktJRE7AB2mU)
 
 </div>
+
+## macOS 14.7 适配版
+
+本分支基于 Voxt 2.1.4。Voxt Sonoma MLX 面向 Apple 芯片 Mac，默认用内置的 Qwen3-ASR 0.6B（4-bit）识别中文，同时保留 Whisper Small。两个模型都在本机运行。打开应用，在「设置 → 权限」中允许麦克风和辅助功能。在输入框轻按右 Option 开始录音，再按一次即可转写。
+
+在装有 Xcode、CMake 和 Go 的 Apple 芯片 Mac 上，从仓库根目录运行以下命令。构建脚本下载固定版本的 whisper.cpp、MLX Metal 运行库和模型，编译原生 Qwen3-ASR 服务并校验模型 SHA-256，并在 `Voxt/build/darwin-arm64/` 生成应用和 DMG。
+
+```sh
+cd Voxt
+./scripts/build-sonoma.sh
+```
+
+### 验证 Qwen 和 MLX
+
+在「转录」里选用默认的 Qwen3-ASR 0.6B（4-bit），然后在 `Voxt` 目录运行下面的命令。参数是要验证的应用路径。测试使用 macOS 的婷婷语音合成普通话样本，通过正在运行的应用转写，不需要录麦克风。
+
+```sh
+./scripts/check-sonoma-mlx.sh '/Applications/Voxt Sonoma MLX.app'
+```
+
+脚本先检查应用签名，再检查返回的中文是否含有「天气」和「开会」。最后用 `lsof` 检查同一应用包里的 `qwen3_asr_server` 进程是否映射了包内的 `libmlx.dylib` 和 `mlx.metallib`。本机测试环境为 Mac mini M2、macOS 14.7、Xcode 16.2，识别结果为「今天天气很好。我们下午三点开会。」
+
+如果模型启动失败，可查看 `~/Library/Logs/Voxt Sonoma MLX/voxtnew.log` 中的 `models` 记录。若文件转写通过、快捷键听写却无反应，再检查麦克风与辅助功能授权，以及其他正在运行的 Voxt 是否也绑定了右 Option。
 
 ## Voxt 2.0 正式发布
 
